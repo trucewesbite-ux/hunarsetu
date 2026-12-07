@@ -1,5 +1,5 @@
 """Flask routes, startup, and browser launch."""
-import json
+import os
 import re
 import socket
 import threading
@@ -246,6 +246,10 @@ def free_port():
 
 def main():
     setup()
+    hosted_port = os.environ.get("PORT")  # set only by an online host; the Windows exe never has it
+    if hosted_port:
+        serve(app, host="0.0.0.0", port=int(hosted_port), threads=4)
+        return
     port = free_port()
     url = f"http://{config.HOST}:{port}/"
     print(f"HunarSetu is running at {url}", flush=True)
