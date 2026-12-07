@@ -71,7 +71,7 @@ async function refreshHealth() {
   const ok = hl.ai_configured && ["ok", "untested"].includes(hl.ai_last_status);
   b.textContent = hl.offline_mode ? "Offline mode" : ok ? "AI on" : "AI unavailable, using keywords";
   b.classList.toggle("warn", hl.offline_mode || !ok);
-  b.title = hl.ai_configured ? `AI status: ${hl.ai_last_status}` : "No Gemini key in config.json. The keyword parser is used.";
+  b.title = hl.ai_configured ? `AI status: ${hl.ai_last_status} ${hl.ai_detail || ""}`.trim() : "No Gemini key in config.json. The keyword parser is used.";
   $("#offline").checked = hl.offline_mode;
 }
 
@@ -110,7 +110,7 @@ function fillProfile(d, rawText) {
   const note = $("#parse-note");
   note.replaceChildren(...[
     h("span", { class: `tag ${d.source === "ai" ? "" : "kw"}` }, d.source === "ai" ? "Read by AI" : "Read by keywords"),
-    d.reason ? h("span", { class: "hint" }, REASONS[d.reason] || "") : null,
+    d.reason ? h("span", { class: "hint" }, `${REASONS[d.reason] || ""} ${d.detail || ""}`.trim()) : null,
     !d.skill_id ? h("span", {}, d.suggestions.length
       ? `We were not sure of the skill. Could it be: ${d.suggestions.map(label).join(", ")}?`
       : "We could not find a sustainability skill in your message. Pick one from the list, or press Save to see why.") : null,

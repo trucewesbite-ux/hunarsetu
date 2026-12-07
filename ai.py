@@ -13,7 +13,7 @@ import keyword_parser
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-STATE = {"offline": False, "last_status": "no_key"}
+STATE = {"offline": False, "last_status": "no_key", "detail": ""}
 _cache = {}
 _pause_until = 0.0  # after a failure, skip the network briefly so the UI never stalls
 
@@ -60,6 +60,15 @@ def _request(system, user_text):
             lambda d: d["candidates"][0]["content"]["parts"][0]["text"])
 
 
+def _detail(resp):
+    """Short, key-free description of an HTTP error from the provider."""
+    try:
+        msg = resp.json()["error"]["message"]
+    except Exception:
+        msg = ""
+    return f"HTTP {resp.status_code}: {msg}"[:200]
+
+
 def _unfence(text):
     """Some models wrap JSON in ```json fences."""
     return re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
@@ -69,7 +78,8 @@ def health():
     configured = bool(api_key())
     last = STATE["last_status"]
     status = "no_key" if not configured else "untested" if last == "no_key" else last
-    return {"ai_configured": configured, "ai_last_status": status, "offline_mode": STATE["offline"]}
+    return {"ai_configured": configured, "ai_last_status": status, "offline_mode": STATE["offline"],
+            "ai_detail": STATE["detail"]}
 
 
 def set_offline(flag):
@@ -101,12 +111,14 @@ def _generate(system, user_text):
             r = requests.post(url, json=body, headers=headers, timeout=config.AI_TIMEOUT_S)
             r.raise_for_status()
             text = _unfence(pick(r.json()))
-            STATE["last_status"] = "ok"
+            STATE.update(last_status="ok", detail="")
             return text
         except requests.Timeout:
-            reason = "timeout"
+            reason, STATE["detail"] = "timeout", "No answer within 8 seconds."
+        except requests.HTTPError as e:
+            reason, STATE["detail"] = "http_error", _detail(e.response)
         except (requests.RequestException, KeyError, IndexError, ValueError):
-            reason = "http_error"
+            reason, STATE["detail"] = "http_error", "Unexpected reply from the AI provider."
     STATE["last_status"] = reason
     _pause_until = time.time() + 30
     raise AIError(reason)
@@ -160,7 +172,9 @@ def parse_profile(text):
     try:
         draft = _cached("parse", clean, lambda: validate_parse(json.loads(_generate(PARSE_SYSTEM, clean))))
     except AIError as e:
-        return keyword_parser.parse(clean, reason=e.reason)
+        fallback = keyword_parser.parse(clean, reason=e.reason)
+        fallback["detail"] = STATE["detail"] if e.reason in ("http_error", "timeout") else ""
+        return fallback
     except ValueError:
         STATE["last_status"] = "bad_json"
         return keyword_parser.parse(clean, reason="bad_json")

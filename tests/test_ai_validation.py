@@ -156,3 +156,15 @@ def test_openrouter_garbage_falls_back(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "or-test")
     monkeypatch.setattr(ai.requests, "post", lambda *a, **k: FakeOpenRouterResp("sorry, I cannot do that"))
     assert ai.parse_profile("khad banana seekhna hai")["reason"] == "bad_json"
+
+
+def test_http_error_detail_is_reported(monkeypatch):
+    class Resp:
+        status_code = 404
+
+        def json(self):
+            return {"error": {"message": "model not found"}}
+    fake_post(monkeypatch, exc=requests.HTTPError(response=Resp()))
+    r = ai.parse_profile("khad banana seekhna hai")
+    assert r["reason"] == "http_error" and "404" in r["detail"] and "model not found" in r["detail"]
+    assert "404" in ai.health()["ai_detail"]
