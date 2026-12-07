@@ -121,3 +121,38 @@ def test_api_parse_never_crashes_on_ai_error(monkeypatch):
     fake_post(monkeypatch, exc=requests.ConnectionError())
     r = app.app.test_client().post("/api/parse", json={"text": "khad banana seekhna hai"})
     assert r.status_code == 200 and r.get_json()["source"] == "keyword"
+
+
+class FakeOpenRouterResp:
+    def __init__(self, content):
+        self.content = content
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return {"choices": [{"message": {"content": self.content}}]}
+
+
+def test_openrouter_is_used_when_only_its_key_exists(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-test")
+    monkeypatch.setenv("AI_MODEL", "some/free-model:free")
+    seen = {}
+
+    def post(url, json=None, headers=None, timeout=None):
+        seen.update(url=url, body=json, headers=headers)
+        return FakeOpenRouterResp("```json\n" + __import__("json").dumps(GOOD) + "\n```")
+    monkeypatch.setattr(ai.requests, "post", post)
+    r = ai.parse_profile("khad banana hai")
+    assert ai.provider() == "openrouter" and "openrouter.ai" in seen["url"]
+    assert seen["headers"]["Authorization"] == "Bearer or-test"
+    assert seen["body"]["model"] == "some/free-model:free" and seen["body"]["temperature"] == 0
+    assert r["source"] == "ai" and r["skill_id"] == "home_composting"  # fenced JSON still validated
+
+
+def test_openrouter_garbage_falls_back(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-test")
+    monkeypatch.setattr(ai.requests, "post", lambda *a, **k: FakeOpenRouterResp("sorry, I cannot do that"))
+    assert ai.parse_profile("khad banana seekhna hai")["reason"] == "bad_json"

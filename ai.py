@@ -11,7 +11,8 @@ import catalog
 import config
 import keyword_parser
 
-URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 STATE = {"offline": False, "last_status": "no_key"}
 _cache = {}
 _pause_until = 0.0  # after a failure, skip the network briefly so the UI never stalls
@@ -23,8 +24,45 @@ class AIError(Exception):
         self.reason = reason
 
 
+def _key(name):
+    cfg = config.load_config()
+    if name == "openrouter":
+        return cfg.get("openrouter_api_key") or os.environ.get("OPENROUTER_API_KEY") or ""
+    return cfg.get("gemini_api_key") or os.environ.get("GEMINI_API_KEY") or ""
+
+
+def provider():
+    """'gemini' or 'openrouter'. Explicit setting wins; otherwise whichever key exists (Gemini first)."""
+    chosen = config.load_config().get("provider") or os.environ.get("AI_PROVIDER")
+    if chosen in ("gemini", "openrouter"):
+        return chosen
+    return "gemini" if _key("gemini") or not _key("openrouter") else "openrouter"
+
+
 def api_key():
-    return config.load_config().get("gemini_api_key") or os.environ.get("GEMINI_API_KEY") or ""
+    return _key(provider())
+
+
+def _request(system, user_text):
+    """Return (url, headers, body, pick) for the active provider. pick(json) -> model text."""
+    name, key = provider(), api_key()
+    model = os.environ.get("AI_MODEL") or config.load_config().get("model") \
+        or ("openrouter/free" if name == "openrouter" else "gemini-flash-latest")
+    if name == "openrouter":
+        body = {"model": model, "temperature": 0, "response_format": {"type": "json_object"},
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user_text}]}
+        return (OPENROUTER_URL, {"Authorization": f"Bearer {key}"}, body,
+                lambda d: d["choices"][0]["message"]["content"])
+    body = {"systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": [{"text": user_text}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
+    return (GEMINI_URL.format(model=model), {"x-goog-api-key": key}, body,
+            lambda d: d["candidates"][0]["content"]["parts"][0]["text"])
+
+
+def _unfence(text):
+    """Some models wrap JSON in ```json fences."""
+    return re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
 
 
 def health():
@@ -47,7 +85,7 @@ def scrub(text):
 
 
 def _generate(system, user_text):
-    """One Gemini call, at most one retry. Returns the model's text. Raises AIError(reason)."""
+    """One AI call, at most one retry. Returns the model's text. Raises AIError(reason)."""
     global _pause_until
     key = api_key()
     if not key:
@@ -56,17 +94,15 @@ def _generate(system, user_text):
         raise AIError("offline_mode")
     if time.time() < _pause_until:
         raise AIError("http_error")
-    body = {"systemInstruction": {"parts": [{"text": system}]},
-            "contents": [{"role": "user", "parts": [{"text": user_text}]}],
-            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
-    url = URL.format(model=config.load_config().get("model", "gemini-flash-latest"))
+    url, headers, body, pick = _request(system, user_text)
     reason = "http_error"
     for _ in range(2):
         try:
-            r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=config.AI_TIMEOUT_S)
+            r = requests.post(url, json=body, headers=headers, timeout=config.AI_TIMEOUT_S)
             r.raise_for_status()
+            text = _unfence(pick(r.json()))
             STATE["last_status"] = "ok"
-            return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+            return text
         except requests.Timeout:
             reason = "timeout"
         except (requests.RequestException, KeyError, IndexError, ValueError):

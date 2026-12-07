@@ -24,10 +24,18 @@ and `dist\HunarSetu-onefile.exe`. GitHub Actions also builds the onedir exe on e
 
 Unsigned executables can trigger Windows SmartScreen. Click **More info**, then **Run anyway**.
 
-### Optional: free Gemini key
-The app works fully without one. To enable AI wording: get a free key from Google AI Studio, copy `config.example.json`
-to `config.json` next to the app and fill `gemini_api_key` (or set the `GEMINI_API_KEY` environment variable). `config.json` is git-ignored.
-The model name is the `model` field in the same file. Never commit a key.
+### Optional: free AI key (Gemini or OpenRouter)
+The app works fully without one. To enable AI wording, copy `config.example.json` to `config.json` next to the app and fill
+**one** key, or set it as an environment variable (this is how to do it on a host such as Render):
+
+| Provider | Key | Environment variable |
+| --- | --- | --- |
+| Google Gemini (free tier) | `gemini_api_key` | `GEMINI_API_KEY` |
+| OpenRouter (use a model whose id ends in `:free`) | `openrouter_api_key` | `OPENROUTER_API_KEY` |
+
+Set `provider` (or `AI_PROVIDER`) to `gemini` or `openrouter`; if you leave it out, whichever key exists is used.
+Set the model in `model` (or `AI_MODEL`). Free model names change often, so check the provider's current list.
+`config.json` is git-ignored. Never commit a key or paste it into chat. Free tiers have rate limits; the app falls back to keywords automatically.
 
 ### Rename the zones
 `data/localities.json` holds placeholder zones (Zone A to F on a grid). **Rename them to real local area names before the demo.**
@@ -77,8 +85,8 @@ A swap is counted once, only when both sides confirm.
 
 ## Known limitations
 No real users yet · profiles are not verified · all demo people and partner organisations are simulated and invented ·
-Gemini free tier has rate limits (the app falls back automatically) · the Gemini request format was written from
-memory and has not been tested with a real key · impact numbers are estimates · the data has 32 skills, a few more than the "about 30" in the brief.
+Gemini free tier has rate limits (the app falls back automatically) · the Gemini and OpenRouter request formats were written from
+memory and have not been tested with a real key · impact numbers are estimates · the data has 32 skills, a few more than the "about 30" in the brief.
 
 ## Future work
 Verification through Repair Cafés and schools · a real map instead of grid zones · a mobile app.
