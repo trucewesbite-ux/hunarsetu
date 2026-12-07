@@ -19,7 +19,6 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Run tests
         run: pytest -q --no-header
-        continue-on-error: true  # no tests yet at Stage 0; remove when tests exist
       - name: Build onedir exe
         run: pyinstaller --noconfirm --clean --onedir --console --name HunarSetu --add-data "static;static" --add-data "data;data" app.py
       - name: Zip

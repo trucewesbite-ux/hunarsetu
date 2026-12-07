@@ -26,3 +26,24 @@ def writable_dir():
     fallback = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "HunarSetu")
     os.makedirs(fallback, exist_ok=True)
     return fallback
+
+
+# Matching weights (section 10 of the brief)
+W_SKILL, W_TIME, W_AREA = 0.5, 0.3, 0.2
+WEAK_MATCH_BELOW = 0.4
+MAX_TEXT = 300
+AI_TIMEOUT_S = 8
+
+
+def db_path():
+    return os.environ.get("HUNARSETU_DB") or os.path.join(writable_dir(), "hunarsetu.db")
+
+
+def load_config():
+    """config.json next to the app. Missing file is fine (keyword mode)."""
+    import json
+    try:
+        with open(os.path.join(app_dir(), "config.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}

@@ -1,0 +1,17 @@
+{
+ "status": "illustrative assumptions, not measured data",
+ "groups": {
+  "small_electronics": {"kg_per_swap": 0.3, "note": "A phone, charger or earphones kept out of e-waste."},
+  "mains_appliance":   {"kg_per_swap": 2.0, "note": "A fan, mixer or iron kept in use instead of discarded."},
+  "textiles":          {"kg_per_swap": 0.4, "note": "A garment, bag or pair of shoes mended or reused."},
+  "bicycle":           {"kg_per_swap": 10.0, "note": "A bicycle kept on the road."},
+  "furniture":         {"kg_per_swap": 5.0, "note": "A chair or table repaired or reused."},
+  "composting":        {"kg_per_swap": 3.0, "note": "Kitchen waste diverted from landfill by composting or segregation."},
+  "plumbing":          {"kg_per_swap": 1.0, "note": "A tap or fitting repaired instead of replaced."},
+  "small_goods":       {"kg_per_swap": 0.5, "note": "Jars, paper, umbrellas, books or packaging reused."},
+  "gardening":         {"kg_per_swap": 1.0, "note": "Plants, seeds or garden waste kept in a useful loop."},
+  "food":              {"kg_per_swap": 0.8, "note": "Food or cleaning-product waste avoided."},
+  "water":             {"kg_per_swap": 0.5, "note": "Small materials saved by water reuse set-ups."},
+  "energy":            {"kg_per_swap": 0.5, "note": "Small materials saved by energy-saving set-ups."}
+ }
+}

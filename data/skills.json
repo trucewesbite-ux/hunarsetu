@@ -1,1 +1,749 @@
-[]
+[
+ {
+  "id": "appliance_repair_mains",
+  "label_en": "Mains appliance repair",
+  "label_hi": "बिजली उपकरण मरम्मत",
+  "category": "Repair",
+  "risk": "high",
+  "aliases": [
+   "fan repair",
+   "mixer grinder",
+   "mixer kharab",
+   "iron press",
+   "cooler repair",
+   "geyser",
+   "ac repair",
+   "pankha",
+   "पंखा",
+   "मिक्सर",
+   "गीज़र",
+   "प्रेस",
+   "कूलर"
+  ],
+  "related": {
+   "small_electronics_repair": 0.5
+  },
+  "impact_group": "mains_appliance"
+ },
+ {
+  "id": "gas_appliance_repair",
+  "label_en": "Gas appliance repair",
+  "label_hi": "गैस उपकरण मरम्मत",
+  "category": "Repair",
+  "risk": "high",
+  "aliases": [
+   "gas stove",
+   "gas chulha",
+   "gas burner",
+   "lpg",
+   "cylinder",
+   "regulator",
+   "gas leak",
+   "गैस चूल्हा",
+   "गैस स्टोव",
+   "सिलेंडर",
+   "रेगुलेटर"
+  ],
+  "related": {},
+  "impact_group": "mains_appliance"
+ },
+ {
+  "id": "small_electronics_repair",
+  "label_en": "Small electronics repair",
+  "label_hi": "छोटे इलेक्ट्रॉनिक्स मरम्मत",
+  "category": "Repair",
+  "risk": "medium",
+  "aliases": [
+   "phone repair",
+   "mobile repair",
+   "earphones",
+   "earphone",
+   "charger",
+   "headphone",
+   "power bank",
+   "fon theek",
+   "मोबाइल ठीक",
+   "चार्जर",
+   "ईयरफोन"
+  ],
+  "related": {
+   "appliance_repair_mains": 0.5
+  },
+  "impact_group": "small_electronics"
+ },
+ {
+  "id": "furniture_repair",
+  "label_en": "Furniture repair",
+  "label_hi": "फर्नीचर मरम्मत",
+  "category": "Repair",
+  "risk": "medium",
+  "aliases": [
+   "furniture repair",
+   "chair repair",
+   "table leg",
+   "wooden door",
+   "almirari",
+   "carpenter",
+   "kursi",
+   "कुर्सी",
+   "मेज़",
+   "बढ़ई",
+   "फर्नीचर"
+  ],
+  "related": {
+   "furniture_upcycling_diy": 0.5
+  },
+  "impact_group": "furniture"
+ },
+ {
+  "id": "plumbing_leak_fix",
+  "label_en": "Plumbing leak fix",
+  "label_hi": "नल और पाइप रिसाव",
+  "category": "Repair",
+  "risk": "medium",
+  "aliases": [
+   "tap leak",
+   "leaking tap",
+   "pipe leak",
+   "nal tapak",
+   "washer change",
+   "plumber",
+   "tapakna",
+   "नल टपक",
+   "पाइप लीक",
+   "प्लंबर",
+   "रिसाव"
+  ],
+  "related": {
+   "greywater_reuse": 0.5
+  },
+  "impact_group": "plumbing"
+ },
+ {
+  "id": "bicycle_repair",
+  "label_en": "Bicycle repair",
+  "label_hi": "साइकिल मरम्मत",
+  "category": "Repair",
+  "risk": "low",
+  "aliases": [
+   "cycle repair",
+   "bicycle",
+   "puncture",
+   "cycle puncture",
+   "chain",
+   "brake",
+   "साइकिल",
+   "पंक्चर",
+   "cycle ki chain",
+   "cycle theek"
+  ],
+  "related": {},
+  "impact_group": "bicycle"
+ },
+ {
+  "id": "shoe_bag_repair",
+  "label_en": "Shoe and bag repair",
+  "label_hi": "जूते और बैग मरम्मत",
+  "category": "Repair",
+  "risk": "low",
+  "aliases": [
+   "shoe repair",
+   "chappal",
+   "joota",
+   "zip repair",
+   "bag zip",
+   "bag repair",
+   "cobbler",
+   "जूता",
+   "चप्पल",
+   "बैग की चेन",
+   "mochi"
+  ],
+  "related": {
+   "tailoring_mending": 0.5
+  },
+  "impact_group": "textiles"
+ },
+ {
+  "id": "umbrella_repair",
+  "label_en": "Umbrella repair",
+  "label_hi": "छाता मरम्मत",
+  "category": "Repair",
+  "risk": "low",
+  "aliases": [
+   "umbrella",
+   "chhata",
+   "chhatri",
+   "umbrella repair",
+   "छाता",
+   "छतरी",
+   "rod toot",
+   "छाते की तीली"
+  ],
+  "related": {},
+  "impact_group": "small_goods"
+ },
+ {
+  "id": "book_binding_repair",
+  "label_en": "Book binding and repair",
+  "label_hi": "किताब जिल्द मरम्मत",
+  "category": "Repair",
+  "risk": "low",
+  "aliases": [
+   "book binding",
+   "book repair",
+   "jild",
+   "kitab fat",
+   "notebook binding",
+   "किताब की जिल्द",
+   "जिल्दसाजी",
+   "pages loose",
+   "kitab jodna"
+  ],
+  "related": {
+   "paper_recycling_crafts": 0.5
+  },
+  "impact_group": "small_goods"
+ },
+ {
+  "id": "tailoring_mending",
+  "label_en": "Tailoring and mending",
+  "label_hi": "सिलाई और मरम्मत",
+  "category": "Mending and textiles",
+  "risk": "low",
+  "aliases": [
+   "silai",
+   "sewing",
+   "tailoring",
+   "stitching",
+   "mending",
+   "button lagana",
+   "kapde silna",
+   "hem",
+   "सिलाई",
+   "कपड़े सिलना",
+   "रफू",
+   "darzi"
+  ],
+  "related": {
+   "clothes_upcycling": 0.5,
+   "cloth_bag_making": 0.5,
+   "shoe_bag_repair": 0.5
+  },
+  "impact_group": "textiles"
+ },
+ {
+  "id": "clothes_upcycling",
+  "label_en": "Clothes upcycling",
+  "label_hi": "पुराने कपड़ों का नया उपयोग",
+  "category": "Mending and textiles",
+  "risk": "low",
+  "aliases": [
+   "old clothes",
+   "purane kapde",
+   "upcycle clothes",
+   "kapde reuse",
+   "patchwork",
+   "dupatta reuse",
+   "पुराने कपड़े",
+   "पैचवर्क",
+   "redesign clothes",
+   "saree reuse"
+  ],
+  "related": {
+   "tailoring_mending": 0.5,
+   "cloth_bag_making": 0.5
+  },
+  "impact_group": "textiles"
+ },
+ {
+  "id": "cloth_bag_making",
+  "label_en": "Cloth bag making",
+  "label_hi": "कपड़े का थैला बनाना",
+  "category": "Mending and textiles",
+  "risk": "low",
+  "aliases": [
+   "cloth bag",
+   "jhola",
+   "thaila",
+   "bag banana",
+   "carry bag",
+   "plastic bag replacement",
+   "झोला",
+   "थैला",
+   "कपड़े का बैग",
+   "tote bag"
+  ],
+  "related": {
+   "tailoring_mending": 0.5,
+   "plastic_free_living": 0.5
+  },
+  "impact_group": "textiles"
+ },
+ {
+  "id": "furniture_upcycling_diy",
+  "label_en": "Furniture upcycling DIY",
+  "label_hi": "पुराने फर्नीचर का नया रूप",
+  "category": "Reuse and upcycle",
+  "risk": "low",
+  "aliases": [
+   "upcycle furniture",
+   "old furniture",
+   "paint furniture",
+   "pallet",
+   "wooden crate",
+   "purana furniture",
+   "पुराना फर्नीचर",
+   "पेंट करना",
+   "diy furniture",
+   "reuse wood"
+  ],
+  "related": {
+   "furniture_repair": 0.5
+  },
+  "impact_group": "furniture"
+ },
+ {
+  "id": "jar_bottle_crafts",
+  "label_en": "Jar and bottle crafts",
+  "label_hi": "जार और बोतल शिल्प",
+  "category": "Reuse and upcycle",
+  "risk": "low",
+  "aliases": [
+   "jar reuse",
+   "bottle craft",
+   "glass bottle",
+   "bottle art",
+   "plastic bottle",
+   "pot from bottle",
+   "बोतल",
+   "जार",
+   "बोतल से गमला",
+   "bottle planter"
+  ],
+  "related": {
+   "terrace_gardening": 0.5,
+   "packaging_reuse": 0.5
+  },
+  "impact_group": "small_goods"
+ },
+ {
+  "id": "paper_recycling_crafts",
+  "label_en": "Paper recycling crafts",
+  "label_hi": "कागज़ रीसायकल शिल्प",
+  "category": "Reuse and upcycle",
+  "risk": "low",
+  "aliases": [
+   "paper recycling",
+   "newspaper craft",
+   "raddi",
+   "paper bag",
+   "handmade paper",
+   "old newspaper",
+   "रद्दी",
+   "अखबार",
+   "कागज़ रीसायकल",
+   "paper craft"
+  ],
+  "related": {
+   "book_binding_repair": 0.5,
+   "packaging_reuse": 0.5
+  },
+  "impact_group": "small_goods"
+ },
+ {
+  "id": "packaging_reuse",
+  "label_en": "Packaging reuse",
+  "label_hi": "पैकेजिंग का दोबारा उपयोग",
+  "category": "Reuse and upcycle",
+  "risk": "low",
+  "aliases": [
+   "packaging reuse",
+   "box reuse",
+   "dabba",
+   "carton",
+   "tin reuse",
+   "container reuse",
+   "डिब्बा",
+   "पैकेजिंग",
+   "dibba reuse",
+   "gift wrap reuse"
+  ],
+  "related": {
+   "jar_bottle_crafts": 0.5,
+   "paper_recycling_crafts": 0.5
+  },
+  "impact_group": "small_goods"
+ },
+ {
+  "id": "ewaste_sorting_awareness",
+  "label_en": "E-waste sorting awareness",
+  "label_hi": "ई-वेस्ट छंटाई जागरूकता",
+  "category": "Reuse and upcycle",
+  "risk": "low",
+  "aliases": [
+   "e-waste",
+   "ewaste",
+   "old battery",
+   "old phone disposal",
+   "electronic waste",
+   "purana charger",
+   "ई-वेस्ट",
+   "बेकार इलेक्ट्रॉनिक",
+   "kabadi electronics",
+   "battery disposal"
+  ],
+  "related": {
+   "small_electronics_repair": 0.5
+  },
+  "impact_group": "small_electronics"
+ },
+ {
+  "id": "home_composting",
+  "label_en": "Home composting",
+  "label_hi": "घर पर खाद बनाना",
+  "category": "Food and garden",
+  "risk": "low",
+  "aliases": [
+   "compost",
+   "composting",
+   "khad",
+   "khaad",
+   "kitchen waste",
+   "gila kachra",
+   "wet waste",
+   "खाद",
+   "कम्पोस्ट",
+   "गीला कचरा",
+   "compost banana",
+   "kitchen kachra"
+  ],
+  "related": {
+   "kitchen_gardening": 0.5,
+   "terrace_gardening": 0.5,
+   "waste_segregation_teaching": 0.5
+  },
+  "impact_group": "composting"
+ },
+ {
+  "id": "kitchen_gardening",
+  "label_en": "Kitchen gardening",
+  "label_hi": "किचन गार्डन",
+  "category": "Food and garden",
+  "risk": "low",
+  "aliases": [
+   "kitchen garden",
+   "grow vegetables",
+   "sabzi ugana",
+   "herbs",
+   "tulsi",
+   "dhaniya ugana",
+   "किचन गार्डन",
+   "सब्ज़ी उगाना",
+   "घर पर सब्ज़ी",
+   "grow herbs"
+  ],
+  "related": {
+   "home_composting": 0.5,
+   "terrace_gardening": 0.5,
+   "seed_saving": 0.5
+  },
+  "impact_group": "gardening"
+ },
+ {
+  "id": "terrace_gardening",
+  "label_en": "Terrace gardening",
+  "label_hi": "छत पर बागवानी",
+  "category": "Food and garden",
+  "risk": "low",
+  "aliases": [
+   "terrace garden",
+   "roof garden",
+   "chhat par",
+   "pots",
+   "gamla",
+   "balcony garden",
+   "छत की बागवानी",
+   "गमला",
+   "छत पर पौधे",
+   "container garden"
+  ],
+  "related": {
+   "home_composting": 0.5,
+   "kitchen_gardening": 0.5
+  },
+  "impact_group": "gardening"
+ },
+ {
+  "id": "seed_saving",
+  "label_en": "Seed saving",
+  "label_hi": "बीज संरक्षण",
+  "category": "Food and garden",
+  "risk": "low",
+  "aliases": [
+   "seed saving",
+   "beej",
+   "seeds",
+   "save seeds",
+   "beej bachana",
+   "बीज",
+   "बीज बचाना",
+   "seed bank",
+   "dry seeds"
+  ],
+  "related": {
+   "kitchen_gardening": 0.5
+  },
+  "impact_group": "gardening"
+ },
+ {
+  "id": "food_preservation",
+  "label_en": "Food preservation",
+  "label_hi": "खाद्य संरक्षण",
+  "category": "Food and garden",
+  "risk": "low",
+  "aliases": [
+   "pickle",
+   "achar",
+   "jam",
+   "preserve food",
+   "drying food",
+   "sukhana",
+   "अचार",
+   "जैम",
+   "खाना सुखाना",
+   "food storage",
+   "murabba"
+  ],
+  "related": {
+   "leftover_food_cooking": 0.5
+  },
+  "impact_group": "food"
+ },
+ {
+  "id": "leftover_food_cooking",
+  "label_en": "Leftover food cooking",
+  "label_hi": "बचे खाने से नई रेसिपी",
+  "category": "Food and garden",
+  "risk": "low",
+  "aliases": [
+   "leftover",
+   "bacha hua khana",
+   "baasi roti",
+   "leftover recipe",
+   "food waste cooking",
+   "बचा खाना",
+   "बासी रोटी",
+   "बचे खाने की रेसिपी",
+   "no waste cooking"
+  ],
+  "related": {
+   "food_preservation": 0.5
+  },
+  "impact_group": "food"
+ },
+ {
+  "id": "sapling_planting_care",
+  "label_en": "Sapling planting and care",
+  "label_hi": "पौधारोपण और देखभाल",
+  "category": "Food and garden",
+  "risk": "low",
+  "aliases": [
+   "sapling",
+   "plant a tree",
+   "tree planting",
+   "paudha",
+   "paudhe lagana",
+   "पौधा",
+   "पौधारोपण",
+   "पेड़ लगाना",
+   "plant care",
+   "watering plants"
+  ],
+  "related": {
+   "terrace_gardening": 0.5
+  },
+  "impact_group": "gardening"
+ },
+ {
+  "id": "rainwater_harvesting",
+  "label_en": "Rainwater harvesting",
+  "label_hi": "वर्षा जल संचयन",
+  "category": "Water and energy",
+  "risk": "low",
+  "aliases": [
+   "rainwater",
+   "rain water harvesting",
+   "barish ka pani",
+   "water harvesting",
+   "tank",
+   "baarish",
+   "वर्षा जल",
+   "बारिश का पानी",
+   "जल संचयन",
+   "roof water"
+  ],
+  "related": {
+   "greywater_reuse": 0.5
+  },
+  "impact_group": "water"
+ },
+ {
+  "id": "greywater_reuse",
+  "label_en": "Greywater reuse",
+  "label_hi": "उपयोग किए पानी का दोबारा उपयोग",
+  "category": "Water and energy",
+  "risk": "low",
+  "aliases": [
+   "greywater",
+   "grey water",
+   "kitchen water reuse",
+   "washing water",
+   "reuse water",
+   "paani bachana",
+   "पानी बचाना",
+   "गंदा पानी दोबारा",
+   "ro waste water",
+   "ro ka pani"
+  ],
+  "related": {
+   "rainwater_harvesting": 0.5,
+   "plumbing_leak_fix": 0.5
+  },
+  "impact_group": "water"
+ },
+ {
+  "id": "solar_cooking",
+  "label_en": "Solar cooking",
+  "label_hi": "सौर कुकर",
+  "category": "Water and energy",
+  "risk": "low",
+  "aliases": [
+   "solar cooker",
+   "solar cooking",
+   "dhoop me khana",
+   "sun cooking",
+   "सोलर कुकर",
+   "सौर कुकर",
+   "धूप में खाना",
+   "box cooker"
+  ],
+  "related": {
+   "solar_light_diy": 0.5
+  },
+  "impact_group": "energy"
+ },
+ {
+  "id": "solar_light_diy",
+  "label_en": "Solar light DIY",
+  "label_hi": "सोलर लाइट DIY",
+  "category": "Water and energy",
+  "risk": "medium",
+  "aliases": [
+   "solar light",
+   "solar lamp",
+   "solar diy",
+   "solar panel small",
+   "सोलर लाइट",
+   "सोलर लैंप",
+   "solar torch",
+   "led solar"
+  ],
+  "related": {
+   "solar_cooking": 0.5,
+   "small_electronics_repair": 0.5
+  },
+  "impact_group": "small_electronics"
+ },
+ {
+  "id": "energy_saving_audit",
+  "label_en": "Home energy saving",
+  "label_hi": "घर में बिजली बचत",
+  "category": "Water and energy",
+  "risk": "low",
+  "aliases": [
+   "energy saving",
+   "bijli bachana",
+   "led bulb",
+   "electricity bill",
+   "power saving",
+   "बिजली बचत",
+   "बिजली का बिल",
+   "standby power",
+   "energy audit"
+  ],
+  "related": {
+   "solar_light_diy": 0.5
+  },
+  "impact_group": "energy"
+ },
+ {
+  "id": "natural_cleaners_diy",
+  "label_en": "Natural cleaners DIY",
+  "label_hi": "प्राकृतिक क्लीनर",
+  "category": "Community",
+  "risk": "low",
+  "aliases": [
+   "natural cleaner",
+   "bio enzyme",
+   "vinegar cleaner",
+   "soap nut",
+   "reetha",
+   "eco cleaner",
+   "बायो एंजाइम",
+   "रीठा",
+   "प्राकृतिक क्लीनर",
+   "homemade cleaner"
+  ],
+  "related": {
+   "home_composting": 0.5
+  },
+  "impact_group": "food"
+ },
+ {
+  "id": "waste_segregation_teaching",
+  "label_en": "Waste segregation teaching",
+  "label_hi": "कचरा छंटाई सिखाना",
+  "category": "Community",
+  "risk": "low",
+  "aliases": [
+   "waste segregation",
+   "segregate waste",
+   "sukha gila kachra",
+   "dry wet waste",
+   "kachra alag",
+   "कचरा छंटाई",
+   "सूखा गीला कचरा",
+   "कचरा अलग करना",
+   "teach segregation"
+  ],
+  "related": {
+   "home_composting": 0.5,
+   "plastic_free_living": 0.5
+  },
+  "impact_group": "composting"
+ },
+ {
+  "id": "plastic_free_living",
+  "label_en": "Plastic-free living",
+  "label_hi": "प्लास्टिक मुक्त जीवन",
+  "category": "Community",
+  "risk": "low",
+  "aliases": [
+   "plastic free",
+   "single use plastic",
+   "plastic kam",
+   "avoid plastic",
+   "steel bottle",
+   "प्लास्टिक मुक्त",
+   "प्लास्टिक कम",
+   "सिंगल यूज़ प्लास्टिक",
+   "reusable"
+  ],
+  "related": {
+   "cloth_bag_making": 0.5,
+   "waste_segregation_teaching": 0.5
+  },
+  "impact_group": "small_goods"
+ }
+]

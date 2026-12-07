@@ -3,27 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HunarSetu</title>
+  <meta name="color-scheme" content="light">
+  <title>HunarSetu: skills in place of waste</title>
   <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <span class="brand">HunarSetu <small>हुनरसेतु</small></span>
-    <span class="badge" id="status-badge" role="status">Starting…</span>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
 
-  <main id="main">
-    <section class="hero reveal">
-      <p class="eyebrow">Skills in place of waste</p>
-      <h1>Connect people who can fix with people who need fixing.</h1>
-      <p class="lead">Describe it in Hindi, English or Hinglish. We find a neighbour or a Repair Café, and keep risky jobs with professionals.</p>
-      <button class="btn" id="hello-btn" type="button">Check the app is alive</button>
-      <p class="result" id="hello-result" aria-live="polite"></p>
+<header class="top">
+  <a class="brand" href="#find">HunarSetu <span lang="hi">हुनरसेतु</span></a>
+  <nav aria-label="Main">
+    <a href="#find" data-route="find">Find help</a>
+    <a href="#impact" data-route="impact">Impact</a>
+    <a href="#how" data-route="how">How it works</a>
+  </nav>
+  <div class="status">
+    <span class="badge" id="ai-badge" role="status">Checking…</span>
+    <label class="switch"><input type="checkbox" id="offline"><span class="knob" aria-hidden="true"></span>Offline mode (demo the fallback)</label>
+  </div>
+</header>
+
+<main id="main">
+  <section id="find" data-view>
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Fix it, mend it, grow it: skills keep things out of the bin.</h1>
+        <p class="lead">Tell us in Hindi, English or Hinglish what you need help with, or what you can teach. We connect you with a neighbour or a Repair Café, and send risky jobs to professionals.</p>
+        <form id="describe" novalidate>
+          <label for="text">What do you need, or what can you teach?</label>
+          <textarea id="text" name="request" rows="3" maxlength="300" autocomplete="off" spellcheck="false" placeholder="Example: Mera mixer grinder kharab ho gaya hai, weekend subah theek karwana hai…"></textarea>
+          <div class="row">
+            <button class="btn" type="submit" id="describe-btn">Understand my request</button>
+            <span class="hint" id="describe-error" role="alert"></span>
+          </div>
+        </form>
+        <div class="chips" role="group" aria-label="Try an example">
+          <span class="hint">Try an example:</span>
+        </div>
+      </div>
+      <svg class="bridge" id="bridge" viewBox="0 0 480 230" role="img" aria-label="A three-span bridge that fills in as you move through the steps">
+        <circle class="sun" cx="390" cy="52" r="30"/>
+        <path class="water" d="M0 200 q30 -12 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+        <path class="water w2" d="M0 216 q30 -12 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+        <g class="pillars"><path d="M20 160V196M180 160V196M340 160V196M460 160V196"/></g>
+        <path class="arch a1" d="M20 160 A80 70 0 0 1 180 160"/>
+        <path class="arch a2" d="M180 160 A80 70 0 0 1 340 160"/>
+        <path class="arch a3" d="M340 160 A60 54 0 0 1 460 160"/>
+        <rect class="deck" x="8" y="152" width="464" height="12" rx="6"/>
+      </svg>
+    </div>
+
+    <ol class="steps" aria-label="Progress">
+      <li data-step="1">Describe</li><li data-step="2">Check profile</li><li data-step="3">Matches</li>
+    </ol>
+
+    <section class="panel" id="check" hidden aria-labelledby="check-h">
+      <h2 id="check-h">Check your profile</h2>
+      <p class="parse-note" id="parse-note" role="status"></p>
+      <form id="profile-form" novalidate>
+        <fieldset class="seg" id="role-field"><legend>I want to…</legend>
+          <label><input type="radio" name="role" value="need"><span>Get help</span></label>
+          <label><input type="radio" name="role" value="offer"><span>Offer or teach</span></label>
+        </fieldset>
+        <div class="grid">
+          <div><label for="skill">Skill</label><select id="skill" name="skill"></select></div>
+          <div><label for="level">Level</label>
+            <select id="level" name="level"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="expert">Expert</option></select></div>
+          <div><label for="first_name">First name only</label><input id="first_name" name="first_name" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Example: Meera…"></div>
+          <div><label for="locality">Area</label><select id="locality" name="locality"></select></div>
+        </div>
+        <fieldset class="checks"><legend>Languages</legend>
+          <label><input type="checkbox" name="languages" value="hi"><span>हिंदी</span></label>
+          <label><input type="checkbox" name="languages" value="en"><span>English</span></label>
+        </fieldset>
+        <fieldset class="checks" id="slots-field"><legend>When are you free?</legend></fieldset>
+        <div class="row">
+          <button class="btn" type="submit" id="save-btn">Save and find matches</button>
+          <span class="hint" id="profile-error" role="alert"></span>
+        </div>
+      </form>
     </section>
-  </main>
 
-  <footer class="foot">Demo data is simulated. Nobody here is verified.</footer>
-  <script src="static/app.js"></script>
+    <section class="panel" id="results" hidden aria-labelledby="results-h" aria-live="polite">
+      <h2 id="results-h" tabindex="-1">Matches</h2>
+      <div id="results-body"></div>
+      <button class="btn ghost" type="button" id="restart">Start over</button>
+    </section>
+  </section>
+
+  <section id="impact" data-view hidden>
+    <h1>Impact</h1>
+    <p class="estimate"><strong>Estimate, based on illustrative assumptions.</strong> These figures are not measured data.</p>
+    <div id="impact-body"></div>
+    <div class="panel flat">
+      <h2>Demo controls</h2>
+      <p>Wipes everything, including profiles you saved, and reloads the simulated demo data.</p>
+      <button class="btn ghost" type="button" id="reset">Reset demo data</button>
+    </div>
+  </section>
+
+  <section id="how" data-view hidden>
+    <h1>How it works</h1>
+    <p class="lead">Who does what, so you can see where a person decides, where AI helps, and where plain code is in charge.</p>
+    <div class="cols">
+      <article class="col"><h2>Human</h2><ul>
+        <li>Describes the need or the skill in their own words.</li>
+        <li>Checks and corrects the profile before it is saved.</li>
+        <li>Accepts a match. Both people must agree.</li>
+        <li>Meets safely: a public place, in daytime.</li></ul></article>
+      <article class="col"><h2>AI</h2><ul>
+        <li>Reads the message into a draft profile.</li>
+        <li>Words the “why this match” note.</li>
+        <li>Drafts an intro message. Nothing is ever sent for you.</li>
+        <li>Sees only the skill text, with phone numbers and emails removed.</li></ul></article>
+      <article class="col"><h2>Our code</h2><ul>
+        <li>Safety rules R1 to R5 decide routing. The AI cannot change them.</li>
+        <li>Scores skill, time and area with fixed weights and ranks people.</li>
+        <li>Requires both sides to confirm, then counts the swap once.</li>
+        <li>Calculates the impact estimate.</li></ul></article>
+      <article class="col"><h2>Fallback</h2><ul>
+        <li>No key, no internet or a bad AI reply: a keyword parser takes over.</li>
+        <li>Template sentences replace the AI wording.</li>
+        <li>The badge at the top always shows which mode is active.</li>
+        <li>Try the Offline mode switch to see it live.</li></ul></article>
+    </div>
+    <div class="panel flat">
+      <h2>Ethics and safeguards</h2>
+      <ul class="ethics">
+        <li>No phone numbers, emails or addresses are collected, stored or shared.</li>
+        <li>Everyone is shown as unverified. Nobody is vouched for.</li>
+        <li>Gas, mains-voltage and similar jobs go only to partner organisations, never to neighbours.</li>
+        <li>Off-topic requests are refused. Only sustainability skills are covered.</li>
+        <li>Impact numbers are estimates from illustrative assumptions, and demo people are labelled simulated.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="sim" role="note">Demo data is simulated.</footer>
+<script src="static/app.js"></script>
 </body>
 </html>
